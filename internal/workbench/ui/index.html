@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>轮转六人 · 排球战术赛</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <header>
+      <div class="shell">
+        <h1>轮转六人 · 排球战术赛</h1>
+        <p>在短盘排球赛里调配接发、进攻和体力，靠每球的战术选择争取两分优势。</p>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="toolbar">
+        <button id="demo" type="button">载入演示</button>
+        <button form="controls" id="run">重算比赛</button>
+        <button id="save" type="button" disabled>下载结果</button>
+        <span id="status" role="status"></span>
+      </div>
+      <div class="layout">
+        <section aria-label="输入">
+          <form id="controls"></form>
+          <div id="asset">
+            <button type="button">保留阵容并重新开赛</button>
+          </div>
+          <details>
+            <summary>高级 JSON 输入</summary>
+            <label>
+              处理请求
+              <textarea id="request" rows="10" spellcheck="false"></textarea>
+            </label>
+            <label>
+              载入请求文件
+              <input type="file" id="json-file" accept=".json,application/json">
+            </label>
+          </details>
+        </section>
+        <section id="result" aria-label="处理结果" aria-live="polite">
+          <p>等待处理结果</p>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
