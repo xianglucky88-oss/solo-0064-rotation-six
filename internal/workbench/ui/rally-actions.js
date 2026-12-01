@@ -11,7 +11,7 @@ function select(items) {
 export function actions(data, input, replace) {
   const panel = element('div');
   panel.className = 'inline';
-  if (data.winner) return panel;
+  if (data.state !== 'playing') return panel;
   const receive = select([['balanced', '均衡'], ['deep', '深区'], ['short', '短区']]);
   const attack = select([['wing', '边攻'], ['quick', '快攻'], ['tip', '吊球']]);
   const block = select([['read', '阅读'], ['commit', '盯快'], ['spread', '扩边']]);

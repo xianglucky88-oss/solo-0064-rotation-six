@@ -3,7 +3,8 @@ export function bindAsset(target, read, set, process, report) {
     try {
       const request = {
         ...read(),
-        actions: []
+        actions: [],
+        intermissions: []
       };
       set(request);
       process(request);
