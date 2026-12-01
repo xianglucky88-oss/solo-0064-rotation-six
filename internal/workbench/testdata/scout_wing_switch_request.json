@@ -1,0 +1,263 @@
+{
+  "seed": 1,
+  "target": 25,
+  "players": [
+    {
+      "name": "程越",
+      "serve": 83,
+      "receive": 57,
+      "set": 56,
+      "hit": 72,
+      "block": 75
+    },
+    {
+      "name": "方蕾",
+      "serve": 74,
+      "receive": 65,
+      "set": 53,
+      "hit": 88,
+      "block": 70
+    },
+    {
+      "name": "徐然",
+      "serve": 63,
+      "receive": 65,
+      "set": 90,
+      "hit": 75,
+      "block": 79
+    },
+    {
+      "name": "鹿宁",
+      "serve": 61,
+      "receive": 70,
+      "set": 62,
+      "hit": 78,
+      "block": 85
+    },
+    {
+      "name": "檀墨",
+      "serve": 59,
+      "receive": 89,
+      "set": 62,
+      "hit": 62,
+      "block": 53
+    },
+    {
+      "name": "尹舟",
+      "serve": 74,
+      "receive": 72,
+      "set": 67,
+      "hit": 76,
+      "block": 64
+    },
+    {
+      "name": "陆木",
+      "serve": 70,
+      "receive": 93,
+      "set": 55,
+      "hit": 54,
+      "block": 48
+    },
+    {
+      "name": "元锦",
+      "serve": 78,
+      "receive": 62,
+      "set": 57,
+      "hit": 91,
+      "block": 80
+    }
+  ],
+  "actions": [
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "quick",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "quick",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "quick",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    },
+    {
+      "receive": "balanced",
+      "attack": "wing",
+      "block": "read"
+    }
+  ],
+  "opponent": "scout"
+}

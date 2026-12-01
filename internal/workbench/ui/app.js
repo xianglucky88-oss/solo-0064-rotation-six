@@ -13,10 +13,14 @@ const message = status(byId('status'));
 const report = error => message(error.message, true);
 const setFields = mount(form, (key, value) => {
   try {
-    edit.write({
+    const next = {
       ...edit.read(),
       [key]: value
-    });
+    };
+    edit.write(next);
+    // 客队打法是整场比赛的选择：切换后用同一份指令序列立即重算，
+    // 让观察打法的逐球决策与回合明细立刻刷新。
+    if (key === 'opponent') process(next);
   } catch (error) {
     report(error);
   }

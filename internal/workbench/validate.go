@@ -13,5 +13,8 @@ func validate(r request) error {
 		}
 		names[p.Name] = true
 	}
+	if _, ok := parseAwayMode(r.Opponent, r.Mode, r.AwayStyle, r.Strategy); !ok {
+		return fmt.Errorf("客队打法无效：opponent 仅支持 classic（原有循环）或 scout（观察适应）")
+	}
 	return nil
 }

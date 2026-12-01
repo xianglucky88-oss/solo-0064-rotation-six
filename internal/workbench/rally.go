@@ -1,14 +1,15 @@
 package workbench
 
 type Rally struct {
-	Number int     `json:"number"`
-	Home   int     `json:"home"`
-	Away   int     `json:"away"`
-	Server string  `json:"server"`
-	Pass   float64 `json:"pass"`
-	Attack string  `json:"attack"`
-	Reason string  `json:"reason"`
-	Winner string  `json:"winner"`
+	Number int         `json:"number"`
+	Home   int         `json:"home"`
+	Away   int         `json:"away"`
+	Server string      `json:"server"`
+	Pass   float64     `json:"pass"`
+	Attack string      `json:"attack"`
+	Reason string      `json:"reason"`
+	Winner string      `json:"winner"`
+	Scout  *ScoutTrace `json:"scout,omitempty"`
 }
 
 func (m *match) play(a Action) Rally {
@@ -18,19 +19,42 @@ func (m *match) play(a Action) Rally {
 	if !homeReceives {
 		receiveTeam = "away"
 	}
+
+	// 观察打法：在本球任何随机抽样之前，仅凭已完成回合定下本球的客队决策。
+	// 拦防重点与客队进攻选路都不读取本球 Action，因此不会看到本球实际攻路后再改。
+	var scoutTrace *ScoutTrace
+	awayBlockTactic := "read"
+	scoutAwayAttack := ""
+	if m.mode == awayModeScout {
+		ball := len(m.rallies) + 1
+		if homeReceives {
+			// 客队发球、主队接发进攻：客队按观察到的主队实际攻路定拦网重点。
+			scoutTrace = m.blockScoutTrace(ball)
+			awayBlockTactic = scoutTrace.Tactic
+		} else {
+			// 主队发球、客队接发进攻：客队避开屡次被主队拦住的攻路。
+			scoutTrace = m.attackScoutTrace(ball)
+			scoutAwayAttack = scoutTrace.Choice
+		}
+	}
+
 	pressure := m.servingPressure()
 	pass := m.receive(a, pressure)
 	style := a.Attack
 	if !homeReceives {
-		style = m.visitingAttack()
+		if m.mode == awayModeScout {
+			style = scoutAwayAttack
+		} else {
+			style = m.visitingAttack()
+		}
 	}
-	winner, reason := server, "拦防转得分"
+	winner, reason := server, rallyReasonBlock
 	roll := m.random.Float64()
 	switch {
 	case pass < .145:
-		reason = "发球直接得分"
-	case roll < limit(m.attackChance(style, m.set(pass, homeReceives), homeReceives)-m.block(a.Block, style, !homeReceives)):
-		winner, reason = receiveTeam, "一攻得分"
+		reason = rallyReasonAce
+	case roll < limit(m.attackChance(style, m.set(pass, homeReceives), homeReceives)-m.block(a.Block, awayBlockTactic, style, !homeReceives)):
+		winner, reason = receiveTeam, rallyReasonAttack
 	}
 	switch {
 	case pass < .145 && !homeReceives:
@@ -43,5 +67,15 @@ func (m *match) play(a Action) Rally {
 		m.work(m.line[2], 2)
 	}
 	m.award(winner)
-	return Rally{len(m.rallies) + 1, m.home, m.away, server, pass, style, reason, winner}
+	return Rally{
+		Number: len(m.rallies) + 1,
+		Home:   m.home,
+		Away:   m.away,
+		Server: server,
+		Pass:   pass,
+		Attack: style,
+		Reason: reason,
+		Winner: winner,
+		Scout:  scoutTrace,
+	}
 }

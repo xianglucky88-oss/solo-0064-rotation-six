@@ -29,9 +29,16 @@ export function mount(form, update) {
       if (control.checkValidity()) update(key, options ? control.value : control.valueAsNumber);
     });
     form.append(labeled(label, control));
-    return [key, control];
+    return [key, control, options];
   });
   return input => {
-    for (const [key, control] of controls) control.value = input[key] ?? '';
+    for (const [key, control, options] of controls) {
+      if (options && (input[key] === undefined || input[key] === null || input[key] === '')) {
+        // 旧回放没有打法字段时，表单展示服务端采用的默认 classic。
+        control.value = options[0][0];
+      } else {
+        control.value = input[key] ?? '';
+      }
+    }
   };
 }

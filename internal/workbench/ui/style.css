@@ -190,3 +190,34 @@ output {
 .inline label select {
   max-width:10rem;
 }
+
+.scout-audit {
+  margin-block:1rem;
+  padding-top:.6rem;
+  border-top:1px dashed #43555a;
+}
+
+.scout-audit h3 {
+  margin-bottom:.3rem;
+}
+
+.scout-lineup {
+  color:#c6d0cc;
+  font-size:.92rem;
+}
+
+.scout-audit table td:last-child {
+  color:#c6d0cc;
+  min-width:16rem;
+}
+
+.scout-audit table td:nth-child(3) {
+  color:var(--accent);
+  white-space:normal;
+}
+
+@media(max-width:760px) {
+  .scout-audit table td:last-child {
+    min-width:0;
+  }
+}

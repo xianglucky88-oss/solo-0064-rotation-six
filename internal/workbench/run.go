@@ -19,5 +19,9 @@ func run(r request) (result, error) {
 		}
 		m.rallies = append(m.rallies, m.play(a))
 	}
-	return result{m.home, m.away, m.server, m.winner, m.swaps, spots(m.line[:], m.players, m.fatigue), m.bench(), m.rallies}, nil
+	out := result{Home: m.home, Away: m.away, Server: m.server, Winner: m.winner, Swaps: m.swaps, Opponent: m.mode, Lineup: spots(m.line[:], m.players, m.fatigue), Bench: m.bench(), Rallies: m.rallies}
+	if m.mode == awayModeScout {
+		out.AwayLineup = m.awaySpots()
+	}
+	return out, nil
 }
