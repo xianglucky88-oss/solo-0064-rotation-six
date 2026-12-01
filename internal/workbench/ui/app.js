@@ -11,21 +11,6 @@ const save = byId('save');
 const target = byId('result');
 const message = status(byId('status'));
 const report = error => message(error.message, true);
-const setFields = mount(form, (key, value) => {
-  try {
-    edit.write({
-      ...edit.read(),
-      [key]: value
-    });
-  } catch (error) {
-    report(error);
-  }
-});
-const edit = editor(byId('request'), byId('json-file'), setFields, report);
-const set = value => {
-  edit.write(value);
-  setFields(value);
-};
 let output,
   revision = 0;
 const reportFor = (error, id) => {
@@ -49,6 +34,33 @@ async function process(input) {
     reportFor(error, id);
   }
 }
+const setFields = mount(form, (key, value) => {
+  try {
+    const next = {
+      ...edit.read(),
+      [key]: value
+    };
+    edit.write(next);
+    // Switching the format changes the whole ball schedule, so recompute at
+    // once instead of waiting for the explicit 重算 button.
+    if (key === 'mode') process(next);
+  } catch (error) {
+    report(error);
+  }
+});
+const edit = editor(byId('request'), byId('json-file'), input => {
+  try {
+    // Loading a downloaded archive is a reopen: sync the controls and run it.
+    set(input);
+    process(input);
+  } catch (error) {
+    report(error);
+  }
+}, report);
+const set = value => {
+  edit.write(value);
+  setFields(value);
+};
 async function reset() {
   const id = ++revision;
   try {

@@ -190,3 +190,32 @@ output {
 .inline label select {
   max-width:10rem;
 }
+
+.phase-hint {
+  flex-basis:100%;
+  margin:0;
+  font-weight:700;
+  color:var(--accent);
+}
+
+.rally-panel small {
+  flex-basis:100%;
+  color:#c6d0cc;
+}
+
+.archive-button {
+  background:#22343a;
+}
+
+.notes {
+  border:1px solid #6b5540;
+  background:#2a241d;
+  border-radius:.5rem;
+  padding:.5rem .9rem;
+  margin-block:1rem;
+}
+
+.notes p {
+  margin:.25rem 0;
+  color:#ffd9a8;
+}

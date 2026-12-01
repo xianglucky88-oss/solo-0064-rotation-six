@@ -6,6 +6,13 @@ func run(r request) (result, error) {
 	if err := validate(r); err != nil {
 		return result{}, err
 	}
+	mode, ok := parseMode(r)
+	if !ok {
+		return result{}, fmt.Errorf("赛制无效：%q", firstNonEmpty(r.Mode, r.Format, r.GameMode))
+	}
+	if mode == ModeYouth3 {
+		return runYouth(r)
+	}
 	m := newMatch(r)
 	for i, a := range r.Actions {
 		if m.winner != "" {
@@ -19,5 +26,5 @@ func run(r request) (result, error) {
 		}
 		m.rallies = append(m.rallies, m.play(a))
 	}
-	return result{m.home, m.away, m.server, m.winner, m.swaps, spots(m.line[:], m.players, m.fatigue), m.bench(), m.rallies}, nil
+	return m.result(nil), nil
 }

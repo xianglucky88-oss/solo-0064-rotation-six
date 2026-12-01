@@ -1,4 +1,8 @@
 export const fields = [{
+  key: 'mode',
+  label: '赛制',
+  options: [['', '普通赛制（原逐球规则）'], ['youth3', '青训三球制（每组正式球+两颗喂球）']]
+}, {
   key: 'seed',
   label: '比赛种子',
   min: 1,
