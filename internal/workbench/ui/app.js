@@ -5,6 +5,7 @@ import { status } from './status.js';
 import { download } from './download.js';
 import { present } from './result.js';
 import { bindAsset } from './asset.js';
+import { mountServeLab } from './serve-plan.js';
 const byId = id => document.getElementById(id);
 const form = byId('controls');
 const save = byId('save');
@@ -72,4 +73,5 @@ form.addEventListener('submit', event => {
 byId('demo').addEventListener('click', reset);
 save.addEventListener('click', () => download('rotation-six-result.json', JSON.stringify(output, null, 2)));
 bindAsset(byId('asset'), edit.read, set, process, report);
+mountServeLab(byId('serve-lab'));
 reset();

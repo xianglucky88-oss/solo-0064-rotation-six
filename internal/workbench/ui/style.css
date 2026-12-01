@@ -190,3 +190,135 @@ output {
 .inline label select {
   max-width:10rem;
 }
+
+/* Serve aim analysis lab */
+.serve-lab {
+  margin-top:1.2rem;
+}
+
+.serve-lab h2 {
+  margin-top:0;
+}
+
+.serve-controls {
+  margin-block:.8rem;
+}
+
+.serve-controls button {
+  background:#1d3036;
+  border-color:#5d7076;
+}
+
+.serve-controls button.serve-primary {
+  background:var(--accent);
+  color:#102021;
+  border-color:var(--accent);
+  font-weight:700;
+}
+
+.serve-status {
+  color:var(--accent);
+  font-size:.92rem;
+}
+
+#serve-plan-json {
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.82rem;
+  max-height:22rem;
+}
+
+.serve-result {
+  margin-top:1rem;
+}
+
+.serve-message {
+  border-left:4px solid var(--accent);
+  padding:.5rem .8rem;
+  background:#1d3036;
+  border-radius:0 .4rem .4rem 0;
+}
+
+.serve-message.bad {
+  border-left-color:#ff8a75;
+  background:#3a2320;
+  color:#ffd2c8;
+}
+
+.serve-chips {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.6rem;
+  margin:.8rem 0;
+}
+
+.serve-chip {
+  display:inline-flex;
+  align-items:baseline;
+  gap:.35rem;
+  border:1px solid #43555a;
+  border-radius:999px;
+  padding:.3rem .9rem;
+  background:#142227;
+  font-size:.92rem;
+  color:#c6d0cc;
+}
+
+.serve-chip strong {
+  font-size:1.25rem;
+  font-variant-numeric:tabular-nums;
+}
+
+.serve-chip.miss strong { color:#ff6b85; }
+.serve-chip.out strong { color:#ff9a85; }
+.serve-chip.recv strong { color:#6ee7a0; }
+.serve-chip.total strong { color:var(--accent); }
+
+.serve-scene {
+  width:100%;
+  height:auto;
+  border:1px solid #43555a;
+  border-radius:.5rem;
+  background:#10191d;
+}
+
+.serve-result h4,
+.serve-verify h4 {
+  margin-bottom:.5rem;
+}
+
+.serve-verify {
+  margin-top:1.4rem;
+  border-top:1px solid #43555a;
+  padding-top:1rem;
+}
+
+.serve-case {
+  border:1px solid #43555a;
+  border-radius:.6rem;
+  background:#142227;
+  padding:1rem;
+  margin-bottom:1rem;
+}
+
+.serve-case-grid {
+  display:grid;
+  grid-template-columns:minmax(0, 1.2fr) minmax(0, 1fr);
+  gap:1rem;
+  align-items:start;
+}
+
+.serve-case-grid table {
+  font-size:.86rem;
+}
+
+.serve-case-grid td:first-child {
+  color:#9fb0aa;
+  white-space:nowrap;
+  width:7rem;
+}
+
+@media(max-width:860px) {
+  .serve-case-grid {
+    grid-template-columns:1fr;
+  }
+}
