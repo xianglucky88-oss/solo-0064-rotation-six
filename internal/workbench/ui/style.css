@@ -190,3 +190,175 @@ output {
 .inline label select {
   max-width:10rem;
 }
+
+/* 伤退登记与补位规划 */
+.injury-panel {
+  margin-block:1rem;
+  border-color:#6a7d52;
+  background:#18261f;
+}
+
+.injury-panel h3 {
+  margin-top:0;
+}
+
+.injure-checks {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));
+  gap:.35rem .8rem;
+  margin:.6rem 0;
+}
+
+.injure-check {
+  display:flex;
+  align-items:center;
+  gap:.4rem;
+  margin:0;
+  font-size:.92rem;
+}
+
+.injure-check input {
+  width:auto;
+}
+
+.plan-host {
+  margin-top:.8rem;
+  display:grid;
+  gap:.7rem;
+}
+
+.plan-head {
+  display:flex;
+  align-items:center;
+  gap:.7rem;
+  flex-wrap:wrap;
+}
+
+.plan-status {
+  color:#c6d0cc;
+  font-size:.92rem;
+}
+
+.error-text {
+  color:#ffb9a7;
+}
+
+.badge {
+  display:inline-block;
+  padding:.15em .6em;
+  border-radius:999px;
+  font-size:.82rem;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.badge-ok {
+  background:#2f4a2c;
+  color:#d6f5b0;
+  border:1px solid #6f9a52;
+}
+
+.badge-bad {
+  background:#4a2620;
+  color:#ffc4b4;
+  border:1px solid #a85a48;
+}
+
+.shortage-box {
+  border:1px solid #a85a48;
+  background:#331d19;
+  color:#ffd2c6;
+  border-radius:.5rem;
+  padding:.7rem .9rem;
+}
+
+.vacancy-row {
+  display:grid;
+  grid-template-columns:minmax(12rem,1.4fr) minmax(12rem,1fr) auto;
+  gap:.7rem;
+  align-items:center;
+  border:1px solid #43555a;
+  border-radius:.5rem;
+  padding:.6rem .8rem;
+  background:#10191d;
+}
+
+.vacancy-title {
+  display:grid;
+  gap:.15rem;
+}
+
+.vacancy-select {
+  width:100%;
+  max-width:26rem;
+}
+
+.plan-actions {
+  margin-top:.2rem;
+}
+
+.primary-button {
+  background:var(--accent);
+  color:#102021;
+  font-weight:700;
+}
+
+.danger-button {
+  background:#c85a44;
+  color:#fff;
+  font-weight:700;
+  border-color:#e08a76;
+}
+
+.shortage-headline {
+  color:#ffb9a7;
+}
+
+.court div.retired-spot {
+  background:#5a2a22;
+  outline:2px solid #e08a76;
+}
+
+/* 回放审计记录 */
+.audit-section {
+  margin-block:1rem;
+}
+
+.episode-card {
+  border:1px solid #43555a;
+  border-radius:.6rem;
+  background:var(--panel);
+  padding:.9rem 1.1rem;
+  margin-bottom:.9rem;
+}
+
+.episode-resolved {
+  border-color:#5d7d4a;
+}
+
+.episode-forfeit {
+  border-color:#a85a48;
+  background:#241a18;
+}
+
+.episode-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.6rem;
+  flex-wrap:wrap;
+}
+
+.episode-card h4 {
+  margin:.8rem 0 .3rem;
+}
+
+.episode-card table {
+  margin-top:.3rem;
+}
+
+@media(max-width:760px) {
+  .vacancy-row {
+    grid-template-columns:1fr;
+  }
+}

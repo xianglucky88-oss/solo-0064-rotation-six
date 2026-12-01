@@ -9,6 +9,9 @@ type Rally struct {
 	Attack string  `json:"attack"`
 	Reason string  `json:"reason"`
 	Winner string  `json:"winner"`
+	// Lineup 是打这一球时主队实际在场的六名球员（players 下标），
+	// 用于核对伤退球员之后有没有再上场。
+	Lineup []int `json:"lineup,omitempty"`
 }
 
 func (m *match) play(a Action) Rally {
@@ -42,6 +45,7 @@ func (m *match) play(a Action) Rally {
 	default:
 		m.work(m.line[2], 2)
 	}
+	lineup := append([]int(nil), m.line[:]...)
 	m.award(winner)
-	return Rally{len(m.rallies) + 1, m.home, m.away, server, pass, style, reason, winner}
+	return Rally{len(m.rallies) + 1, m.home, m.away, server, pass, style, reason, winner, lineup}
 }

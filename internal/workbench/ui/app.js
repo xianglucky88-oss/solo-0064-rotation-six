@@ -5,6 +5,7 @@ import { status } from './status.js';
 import { download } from './download.js';
 import { present } from './result.js';
 import { bindAsset } from './asset.js';
+import { armInjuryDemo } from './injury.js';
 const byId = id => document.getElementById(id);
 const form = byId('controls');
 const save = byId('save');
@@ -41,7 +42,7 @@ async function process(input) {
     present(target, data, input, replacement => {
       set(replacement);
       return process(replacement);
-    });
+    }, report);
     output = data;
     save.disabled = false;
     message('处理完成');
@@ -49,14 +50,15 @@ async function process(input) {
     reportFor(error, id);
   }
 }
-async function reset() {
+async function loadDemo(path, arm) {
   const id = ++revision;
   try {
-    const input = await get('/api/demo');
-    if (id === revision) {
-      set(input);
-      await process(input);
-    }
+    const bundle = await get(path);
+    if (id !== revision) return;
+    if (arm && Array.isArray(bundle.injuries)) armInjuryDemo(bundle.injuries);
+    const input = bundle.request ?? bundle;
+    set(input);
+    await process(input);
   } catch (error) {
     reportFor(error, id);
   }
@@ -69,7 +71,9 @@ form.addEventListener('submit', event => {
     report(error);
   }
 });
-byId('demo').addEventListener('click', reset);
+byId('demo').addEventListener('click', () => loadDemo('/api/demo', false));
+byId('demo-injury-plan').addEventListener('click', () => loadDemo('/api/demo/injury-plan', true));
+byId('demo-injury-replay').addEventListener('click', () => loadDemo('/api/demo/injury-replay', false));
 save.addEventListener('click', () => download('rotation-six-result.json', JSON.stringify(output, null, 2)));
 bindAsset(byId('asset'), edit.read, set, process, report);
-reset();
+loadDemo('/api/demo', false);
