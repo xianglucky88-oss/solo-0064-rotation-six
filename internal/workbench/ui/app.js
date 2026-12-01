@@ -5,6 +5,7 @@ import { status } from './status.js';
 import { download } from './download.js';
 import { present } from './result.js';
 import { bindAsset } from './asset.js';
+import { mountRecovery } from './recover.js';
 const byId = id => document.getElementById(id);
 const form = byId('controls');
 const save = byId('save');
@@ -26,6 +27,22 @@ const set = value => {
   edit.write(value);
   setFields(value);
 };
+mountRecovery(byId('recovery-panel'), {
+  getPlayers: () => {
+    try {
+      const input = edit.read();
+      return Array.isArray(input.players) && input.players.length >= 6 ? input.players : null;
+    } catch {
+      return null;
+    }
+  },
+  onTakeover: next => {
+    set(next);
+    process(next);
+    byId('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  },
+  report
+});
 let output,
   revision = 0;
 const reportFor = (error, id) => {

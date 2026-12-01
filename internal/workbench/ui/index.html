@@ -16,10 +16,16 @@
     <main class="shell">
       <div class="toolbar">
         <button id="demo" type="button">载入演示</button>
+        <button id="goto-recovery" type="button">纸质记分卡接管</button>
         <button form="controls" id="run">重算比赛</button>
         <button id="save" type="button" disabled>下载结果</button>
         <span id="status" role="status"></span>
       </div>
+      <section id="recovery" aria-label="纸质记分卡恢复接管">
+        <h2>纸质记分卡 · 中断后接管这一盘</h2>
+        <p class="rec-intro">电脑没存回放时，录入盘制、当前比分与发球方，工作台按原判胜和换发规则枚举仍可能的双方轮位；用场边补认或记分台补录逐步排除，双方站位唯一后即可核实体力、另选种子接管。</p>
+        <div id="recovery-panel"></div>
+      </section>
       <div class="layout">
         <section aria-label="输入">
           <form id="controls"></form>
