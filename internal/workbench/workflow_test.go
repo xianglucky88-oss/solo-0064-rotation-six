@@ -10,7 +10,7 @@ import (
 
 func TestHTTPWorkflow(t *testing.T) {
 	handler := Handler()
-	for _, path := range []string{"/", "/app.js", "/api/demo"} {
+	for _, path := range []string{"/", "/app.js", "/endgame.js", "/endgame-controls.js", "/trial-actions.js", "/api/demo"} {
 		response := httptest.NewRecorder()
 		handler.ServeHTTP(response, httptest.NewRequest(http.MethodGet, path, nil))
 		if response.Code != 200 || response.Body.Len() == 0 {

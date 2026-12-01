@@ -43,5 +43,5 @@ func (m *match) play(a Action) Rally {
 		m.work(m.line[2], 2)
 	}
 	m.award(winner)
-	return Rally{len(m.rallies) + 1, m.home, m.away, server, pass, style, reason, winner}
+	return Rally{m.history + len(m.rallies) + 1, m.home, m.away, server, pass, style, reason, winner}
 }
