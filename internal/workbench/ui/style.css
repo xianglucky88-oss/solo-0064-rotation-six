@@ -190,3 +190,11 @@ output {
 .inline label select {
   max-width:10rem;
 }
+
+.practice table {
+  font-variant-numeric:tabular-nums;
+}
+
+.practice .inline {
+  margin-block:.5rem 0;
+}

@@ -1,14 +1,15 @@
 package workbench
 
 type Rally struct {
-	Number int     `json:"number"`
-	Home   int     `json:"home"`
-	Away   int     `json:"away"`
-	Server string  `json:"server"`
-	Pass   float64 `json:"pass"`
-	Attack string  `json:"attack"`
-	Reason string  `json:"reason"`
-	Winner string  `json:"winner"`
+	Number   int     `json:"number"`
+	Home     int     `json:"home"`
+	Away     int     `json:"away"`
+	Server   string  `json:"server"`
+	Pass     float64 `json:"pass"`
+	Attack   string  `json:"attack"`
+	Reason   string  `json:"reason"`
+	Winner   string  `json:"winner"`
+	Receiver string  `json:"receiver,omitempty"`
 }
 
 func (m *match) play(a Action) Rally {
@@ -19,7 +20,7 @@ func (m *match) play(a Action) Rally {
 		receiveTeam = "away"
 	}
 	pressure := m.servingPressure()
-	pass := m.receive(a, pressure)
+	pass, receiver := m.receive(a, pressure)
 	style := a.Attack
 	if !homeReceives {
 		style = m.visitingAttack()
@@ -43,5 +44,5 @@ func (m *match) play(a Action) Rally {
 		m.work(m.line[2], 2)
 	}
 	m.award(winner)
-	return Rally{len(m.rallies) + 1, m.home, m.away, server, pass, style, reason, winner}
+	return Rally{len(m.rallies) + 1, m.home, m.away, server, pass, style, reason, winner, receiver}
 }

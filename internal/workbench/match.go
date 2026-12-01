@@ -10,6 +10,15 @@ type match struct {
 	line, awayLine            [6]int
 	rallies                   []Rally
 	random                    *rand.Rand
+
+	// Reception-drill adoption. The drill itself is computed before a formal
+	// ball and never touches match fatigue or the random source; only an
+	// adopted formation changes the next formal home reception.
+	practiceArmed        bool
+	practiceSide         string
+	practiceReceiver     int
+	practiceConsumed     bool
+	practiceConsumedBall int
 }
 
 func newMatch(r request) *match {
