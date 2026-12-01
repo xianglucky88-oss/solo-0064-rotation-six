@@ -1,3 +1,30 @@
-/dist/
-/*.exe
+# Go build outputs
 /rotation-six
+/bin/
+/build/
+/dist/
+/out/
+/*.exe
+*.test
+*.test.exe
+
+# Local test and profiling outputs
+/coverage.out
+*.coverprofile
+*.prof
+
+# Local environment configuration
+.env
+.env.*
+.envrc
+.direnv/
+!.env.example
+!.env.sample
+!.env.template
+!.env.*.example
+!.env.*.sample
+!.env.*.template
+
+# OS metadata
+.DS_Store
+Thumbs.db
