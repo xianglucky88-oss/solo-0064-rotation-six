@@ -9,14 +9,20 @@ type Action struct {
 	Swap    *Swap  `json:"swap,omitempty"`
 }
 
+func validReceive(value string) bool {
+	return value == "balanced" || value == "deep" || value == "short"
+}
+func validAttack(value string) bool { return value == "quick" || value == "wing" || value == "tip" }
+func validBlock(value string) bool  { return value == "read" || value == "commit" || value == "spread" }
+
 func (a Action) valid() error {
-	if a.Receive != "balanced" && a.Receive != "deep" && a.Receive != "short" {
+	if !validReceive(a.Receive) {
 		return fmt.Errorf("接发方案无效")
 	}
-	if a.Attack != "quick" && a.Attack != "wing" && a.Attack != "tip" {
+	if !validAttack(a.Attack) {
 		return fmt.Errorf("进攻方案无效")
 	}
-	if a.Block != "read" && a.Block != "commit" && a.Block != "spread" {
+	if !validBlock(a.Block) {
 		return fmt.Errorf("拦网方案无效")
 	}
 	return nil

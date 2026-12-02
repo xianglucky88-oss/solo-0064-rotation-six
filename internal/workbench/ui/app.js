@@ -5,7 +5,14 @@ import { status } from './status.js';
 import { download } from './download.js';
 import { present } from './result.js';
 import { bindAsset } from './asset.js';
+import { duelPanel } from './duel.js';
 const byId = id => document.getElementById(id);
+
+// The duel panel is the primary flow; the single-player simulator stays
+// available behind the collapsed details section and keeps its own status
+// line.
+duelPanel(byId('duel'), status(byId('duel-message')));
+
 const form = byId('controls');
 const save = byId('save');
 const target = byId('result');

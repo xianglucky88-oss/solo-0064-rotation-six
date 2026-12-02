@@ -10,9 +10,16 @@ type match struct {
 	line, awayLine            [6]int
 	rallies                   []Rally
 	random                    *rand.Rand
+	// duel, when set, makes both sides follow the tactics passed to playBall
+	// instead of deriving the away side's choice automatically.
+	duel bool
 }
 
 func newMatch(r request) *match {
+	return newMatchSeed(r.Target, r.Players, r.Seed)
+}
+
+func newMatchSeed(target int, players []Player, seed int64) *match {
 	order := [6]int{0, 1, 2, 3, 4, 5}
-	return &match{target: r.Target, server: "home", players: r.Players, fatigue: make([]int, len(r.Players)), line: order, awayLine: order, rallies: []Rally{}, random: rand.New(rand.NewSource(r.Seed))}
+	return &match{target: target, server: "home", players: players, fatigue: make([]int, len(players)), line: order, awayLine: order, rallies: []Rally{}, random: rand.New(rand.NewSource(seed))}
 }

@@ -14,34 +14,42 @@
       </div>
     </header>
     <main class="shell">
-      <div class="toolbar">
-        <button id="demo" type="button">载入演示</button>
-        <button form="controls" id="run">重算比赛</button>
-        <button id="save" type="button" disabled>下载结果</button>
-        <span id="status" role="status"></span>
-      </div>
-      <div class="layout">
-        <section aria-label="输入">
-          <form id="controls"></form>
-          <div id="asset">
-            <button type="button">保留阵容并重新开赛</button>
-          </div>
-          <details>
-            <summary>高级 JSON 输入</summary>
-            <label>
-              处理请求
-              <textarea id="request" rows="10" spellcheck="false"></textarea>
-            </label>
-            <label>
-              载入请求文件
-              <input type="file" id="json-file" accept=".json,application/json">
-            </label>
-          </details>
-        </section>
-        <section id="result" aria-label="处理结果" aria-live="polite">
-          <p>等待处理结果</p>
-        </section>
-      </div>
+      <section id="duel" aria-label="双教练对抗">
+        <h2>双教练对抗</h2>
+        <p class="muted">两位教练在两个浏览器里各自选球。发球方决定拦网，接发方决定一传和进攻；双方都确认后才结算一球。</p>
+        <span id="duel-message" role="status"></span>
+      </section>
+      <details id="solo">
+        <summary>单机模拟</summary>
+        <div class="toolbar">
+          <button id="demo" type="button">载入演示</button>
+          <button form="controls" id="run">重算比赛</button>
+          <button id="save" type="button" disabled>下载结果</button>
+          <span id="status" role="status"></span>
+        </div>
+        <div class="layout">
+          <section aria-label="输入">
+            <form id="controls"></form>
+            <div id="asset">
+              <button type="button">保留阵容并重新开赛</button>
+            </div>
+            <details>
+              <summary>高级 JSON 输入</summary>
+              <label>
+                处理请求
+                <textarea id="request" rows="10" spellcheck="false"></textarea>
+              </label>
+              <label>
+                载入请求文件
+                <input type="file" id="json-file" accept=".json,application/json">
+              </label>
+            </details>
+          </section>
+          <section id="result" aria-label="处理结果" aria-live="polite">
+            <p>等待处理结果</p>
+          </section>
+        </div>
+      </details>
     </main>
     <script type="module" src="/app.js"></script>
   </body>

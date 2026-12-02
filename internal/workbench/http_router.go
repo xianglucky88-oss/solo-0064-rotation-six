@@ -17,6 +17,13 @@ func Handler() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/demo", func(w http.ResponseWriter, r *http.Request) { reply(w, http.StatusOK, demo()) })
 	mux.HandleFunc("POST /api/run", runHTTP)
+	mux.HandleFunc("POST /api/duels", duelCreateHTTP)
+	mux.HandleFunc("POST /api/duels/{id}/join", duelJoinHTTP)
+	mux.HandleFunc("GET /api/duels/{id}", duelStateHTTP)
+	mux.HandleFunc("PUT /api/duels/{id}/pick", duelPickHandler)
+	mux.HandleFunc("POST /api/duels/{id}/pick", duelPickHandler)
+	mux.HandleFunc("POST /api/duels/{id}/confirm", duelConfirmHandler)
+	mux.HandleFunc("POST /api/duels/{id}/withdraw", duelWithdrawHandler)
 	mux.Handle("GET /", http.FileServer(http.FS(ui)))
 	return mux
 }

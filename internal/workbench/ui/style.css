@@ -190,3 +190,32 @@ output {
 .inline label select {
   max-width:10rem;
 }
+
+.muted {
+  color:#9fb0ab;
+}
+
+.duel-panel {
+  margin-top:.6rem;
+}
+
+.duel-panel h2 {
+  margin-block:.2rem;
+}
+
+#solo {
+  margin-top:1.2rem;
+  border:1px solid #43555a;
+  border-radius:.6rem;
+  background:var(--panel);
+  padding:1.1rem;
+}
+
+#solo .layout {
+  margin-top:.8rem;
+}
+
+#duel-message {
+  display:block;
+  min-height:1.5em;
+}
