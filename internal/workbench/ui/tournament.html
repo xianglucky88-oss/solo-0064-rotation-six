@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>三支队伍循环赛 · 轮转六人</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <header>
+      <div class="shell">
+        <h1>三支自定义队伍 · 循环赛工作台</h1>
+        <p>每对队伍只打一场，共三场；每场仍在逐球工作台操作，切换到另一场再回来，原场阵容与比分按指令序列重算，始终对得上。排名只计完赛对阵：胜场 → 并列队之间的净胜分 → 全赛净胜分，全部相同则并列。</p>
+        <nav class="navlinks">
+          <a class="button-link" href="/">← 单场工作台</a>
+        </nav>
+      </div>
+    </header>
+    <main class="shell tournament-main">
+      <div class="toolbar">
+        <button id="demo-42" type="button">载入示例：丙 4:2 领先</button>
+        <button id="demo-99" type="button">载入示例：9:9 封顶局</button>
+        <button id="download-doc" type="button">下载赛事 JSON</button>
+        <label class="button-link file-label" for="doc-file">载入赛事文件</label>
+        <input id="doc-file" type="file" accept=".json,application/json" hidden>
+        <span id="status" role="status"></span>
+      </div>
+
+      <section class="panel" aria-label="赛事设置">
+        <h2>赛事设置</h2>
+        <div class="setup-row">
+          <label class="target-field">目标分
+            <input id="target" type="number" min="5" max="25" step="1" inputmode="numeric">
+          </label>
+          <p class="hint">目标分 5–25；沿用“先到目标分且领先两分、目标分加五封顶”的结算规则。三支队伍各需 6–10 名球员，姓名与能力值与单场工作台一致。</p>
+        </div>
+        <div id="team-editors" class="team-editors"></div>
+      </section>
+
+      <section class="panel" aria-label="正式积分榜">
+        <div id="standings"></div>
+      </section>
+
+      <section class="panel" aria-label="争位判断">
+        <div id="contention"></div>
+      </section>
+
+      <section class="panel" aria-label="对阵与比赛工作台">
+        <h2>对阵与逐球工作台</h2>
+        <p class="hint">点选一场对阵进入工作台；“打一球”会把该球指令追加到这场自己的指令序列并重算全部三场分析。切走再切回，比分、阵容、换人记录都从该场序列还原。</p>
+        <div id="fixture-tabs" class="fixture-tabs" role="tablist"></div>
+        <div id="match-workbench"></div>
+      </section>
+    </main>
+    <script type="module" src="/tournament.js"></script>
+  </body>
+</html>

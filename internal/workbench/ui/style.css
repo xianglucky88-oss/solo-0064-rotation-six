@@ -190,3 +190,276 @@ output {
 .inline label select {
   max-width:10rem;
 }
+
+/* ===== 三支队伍循环赛 ===== */
+
+.navlinks {
+  margin-top:.7rem;
+}
+
+.button-link {
+  display:inline-block;
+  border:1px solid #59696e;
+  border-radius:.35rem;
+  padding:.4em .9em;
+  color:inherit;
+  text-decoration:none;
+  background:#22343a;
+  font:inherit;
+  cursor:pointer;
+}
+
+.button-link:hover {
+  border-color:var(--accent);
+  color:var(--accent);
+}
+
+.tournament-main > .panel {
+  margin-bottom:1.3rem;
+}
+
+.hint {
+  color:#c6d0cc;
+  font-size:.9rem;
+  margin:.3rem 0 0;
+}
+
+.setup-row {
+  display:flex;
+  align-items:flex-end;
+  gap:1rem;
+  flex-wrap:wrap;
+  margin-bottom:1rem;
+}
+
+.target-field {
+  display:grid;
+  gap:.3rem;
+  margin:0;
+  font-weight:600;
+}
+
+.target-field input {
+  width:7rem;
+}
+
+.team-editors {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(19rem, 1fr));
+  gap:1rem;
+}
+
+.team-card {
+  border:1px solid #43555a;
+  border-radius:.55rem;
+  background:#10191d;
+  padding:.9rem;
+  display:grid;
+  gap:.55rem;
+  align-content:start;
+}
+
+.team-card h3 {
+  margin:0;
+  font-size:1.05rem;
+}
+
+.team-name-field {
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  margin:0;
+}
+
+.team-name-field input {
+  flex:1;
+}
+
+.team-card textarea {
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.78rem;
+  max-height:13rem;
+  min-height:8rem;
+}
+
+.secondary-button {
+  background:#22343a;
+}
+
+.file-label {
+  font-size:.95rem;
+}
+
+.fixture-tabs {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(15rem, 1fr));
+  gap:.8rem;
+  margin:1rem 0 1.2rem;
+}
+
+.fixture-tab {
+  display:grid;
+  gap:.15rem;
+  text-align:left;
+  padding:.7rem .9rem;
+  border:1px solid #43555a;
+  border-radius:.55rem;
+  background:#10191d;
+  color:inherit;
+}
+
+.fixture-tab .score {
+  font-size:1.3rem;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+
+.fixture-tab small {
+  color:#c6d0cc;
+}
+
+.fixture-tab.active {
+  border-color:var(--accent);
+  box-shadow:inset 0 0 0 1px var(--accent);
+}
+
+.fixture-tab.done .score {
+  color:var(--accent);
+}
+
+.workbench-status {
+  color:#c6d0cc;
+  margin:.4rem 0 .8rem;
+}
+
+#match-workbench h3 {
+  margin-bottom:.2rem;
+}
+
+#match-workbench h4 {
+  margin:1.2rem 0 .5rem;
+}
+
+.contention-summary {
+  border-left:3px solid var(--accent);
+  padding:.5rem .8rem;
+  background:#10191d;
+  border-radius:0 .4rem .4rem 0;
+}
+
+.contention-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(20rem, 1fr));
+  gap:1rem;
+  margin-top:1rem;
+}
+
+.contention-card {
+  border:1px solid #43555a;
+  border-radius:.6rem;
+  padding:1rem;
+  background:#10191d;
+  display:grid;
+  gap:.5rem;
+  align-content:start;
+}
+
+.contention-card.clinched {
+  border-color:var(--accent);
+}
+
+.contention-card.possible {
+  border-color:#e8c46a;
+}
+
+.contention-card.eliminated {
+  opacity:.92;
+}
+
+.contention-card h3 {
+  margin:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.6rem;
+  font-size:1.1rem;
+}
+
+.badge {
+  font-size:.78rem;
+  font-weight:700;
+  border-radius:999px;
+  padding:.15em .7em;
+  white-space:nowrap;
+}
+
+.badge-clinched {
+  background:var(--accent);
+  color:#102021;
+}
+
+.badge-possible {
+  background:#e8c46a;
+  color:#241c05;
+}
+
+.badge-eliminated {
+  background:#3a474c;
+  color:#d7dfdb;
+}
+
+.contention-card .basis {
+  margin:0;
+  font-size:.92rem;
+  color:#d7dfdb;
+}
+
+.evidence {
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:.5rem;
+}
+
+.evidence li {
+  border-left:3px solid #43555a;
+  padding:.4rem .7rem;
+  background:#172327;
+  border-radius:0 .4rem .4rem 0;
+  font-size:.85rem;
+}
+
+.evidence li > span:first-child {
+  font-weight:700;
+  color:#c6d0cc;
+}
+
+.score-chips {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.35rem;
+  margin:.35rem 0;
+}
+
+.score-chip {
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.82rem;
+  background:#10191d;
+  border:1px solid #43555a;
+  border-radius:.3rem;
+  padding:.1rem .5rem;
+  font-variant-numeric:tabular-nums;
+}
+
+.order-line {
+  margin:.2rem 0 0;
+  color:var(--accent);
+  font-size:.85rem;
+}
+
+@media(max-width:760px) {
+  .contention-grid {
+    grid-template-columns:1fr;
+  }
+}

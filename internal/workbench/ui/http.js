@@ -5,7 +5,10 @@ export async function get(path, init) {
   return data;
 }
 export function run(input) {
-  return get('/api/run', {
+  return post('/api/run', input);
+}
+export function post(path, input) {
+  return get(path, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json'

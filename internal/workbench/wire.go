@@ -1,10 +1,11 @@
 package workbench
 
 type request struct {
-	Seed    int64    `json:"seed"`
-	Target  int      `json:"target"`
-	Players []Player `json:"players"`
-	Actions []Action `json:"actions"`
+	Seed        int64    `json:"seed"`
+	Target      int      `json:"target"`
+	Players     []Player `json:"players"`
+	AwayPlayers []Player `json:"awayPlayers,omitempty"`
+	Actions     []Action `json:"actions"`
 }
 type result struct {
 	Home    int     `json:"home"`
