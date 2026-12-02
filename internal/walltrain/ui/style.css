@@ -1,0 +1,243 @@
+:root {
+  color-scheme: dark;
+  --accent: #8fd3c7;
+  --warn: #ffb9a7;
+  --panel: #172327;
+  background: #10191d;
+  color: #f0f3ed;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+header {
+  background: #1c2d32;
+  border-bottom: 1px solid #425157;
+}
+
+.shell {
+  max-width: 1240px;
+  margin: auto;
+  padding: 1rem 1.5rem;
+}
+
+h1, h2, h3 {
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: 1.05rem;
+  margin-block: 1rem 0.5rem;
+}
+
+header p {
+  color: #c6d0cc;
+}
+
+.toolbar, .inline {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-block: 1rem;
+}
+
+.trainer-layout {
+  display: grid;
+  grid-template-columns: minmax(17rem, 1fr) minmax(0, 2.1fr);
+  gap: 1.2rem;
+  align-items: start;
+}
+
+section {
+  border: 1px solid #43555a;
+  border-radius: 0.6rem;
+  background: var(--panel);
+  padding: 1.1rem;
+  min-width: 0;
+}
+
+form, label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.inline label {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0;
+}
+
+input, textarea, select, button {
+  font: inherit;
+  border-radius: 0.35rem;
+  padding: 0.4em 0.6em;
+  border: 1px solid #59696e;
+  color: inherit;
+  background: #10191d;
+  min-width: 0;
+}
+
+input[type="number"] {
+  width: 100%;
+}
+
+textarea {
+  width: 100%;
+}
+
+button {
+  cursor: pointer;
+}
+
+button.primary, #run, #search {
+  background: var(--accent);
+  color: #102021;
+  font-weight: 700;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+button.danger {
+  border-color: #8a4a3d;
+}
+
+details {
+  border-top: 1px solid #43555a;
+  padding-top: 0.7rem;
+  margin-top: 0.8rem;
+}
+
+summary {
+  cursor: pointer;
+  margin-bottom: 0.6rem;
+}
+
+figure {
+  margin: 0;
+}
+
+figcaption, .hint {
+  color: #c6d0cc;
+  font-size: 0.9rem;
+}
+
+.hint {
+  margin: 0.4rem 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.4rem;
+  border-bottom: 1px solid #43555a;
+  vertical-align: top;
+}
+
+.scroll {
+  max-height: 22rem;
+  overflow: auto;
+}
+
+.error {
+  color: var(--warn);
+}
+
+.ok {
+  color: var(--accent);
+}
+
+#status {
+  color: #c6d0cc;
+}
+
+.file-label {
+  display: inline-flex;
+  border: 1px solid #59696e;
+  border-radius: 0.35rem;
+  padding: 0.4em 0.6em;
+  cursor: pointer;
+}
+
+.canvas-wrap {
+  background: #0e171a;
+  border-radius: 0.5rem;
+  padding: 0.4rem;
+}
+
+#court {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: crosshair;
+}
+
+#scoreboard {
+  display: flex;
+  gap: 1.2rem;
+  align-items: baseline;
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+}
+
+#scoreboard strong {
+  font-size: 1.6rem;
+}
+
+.verdict-box {
+  border: 1px solid #43555a;
+  border-radius: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  margin-block: 0.8rem;
+}
+
+.verdict-box.good {
+  border-color: var(--accent);
+}
+
+.verdict-box.bad {
+  border-color: #8a4a3d;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 0.8rem;
+}
+
+.field-grid label {
+  margin-bottom: 0.35rem;
+}
+
+.blocker-row, .zone-row {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin-bottom: 0.4rem;
+}
+
+.blocker-row input, .zone-row input {
+  width: auto;
+  flex: 1;
+}
+
+@media (max-width: 820px) {
+  .trainer-layout {
+    grid-template-columns: 1fr;
+  }
+}

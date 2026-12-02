@@ -4,6 +4,8 @@ import (
 	"embed"
 	"io/fs"
 	"net/http"
+
+	"example.com/rotation-six/internal/walltrain"
 )
 
 //go:embed ui
@@ -15,8 +17,21 @@ func Handler() http.Handler {
 		panic(err)
 	}
 	mux := http.NewServeMux()
-	mux.HandleFunc("GET /api/demo", func(w http.ResponseWriter, r *http.Request) { reply(w, http.StatusOK, demo()) })
-	mux.HandleFunc("POST /api/run", runHTTP)
-	mux.Handle("GET /", http.FileServer(http.FS(ui)))
+	mux.HandleFunc("/api/demo", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodGet {
+			http.Error(w, "仅支持 GET", http.StatusMethodNotAllowed)
+			return
+		}
+		reply(w, http.StatusOK, demo())
+	})
+	mux.HandleFunc("/api/run", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			http.Error(w, "仅支持 POST", http.StatusMethodNotAllowed)
+			return
+		}
+		runHTTP(w, r)
+	})
+	mux.Handle("/trainer/", walltrain.Handler("/trainer/"))
+	mux.Handle("/", http.FileServer(http.FS(ui)))
 	return mux
 }
