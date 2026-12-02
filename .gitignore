@@ -13,6 +13,10 @@
 *.coverprofile
 *.prof
 
+# Local contest record store (save/reopen runtime data)
+/data/
+contest-records.json
+
 # Local environment configuration
 .env
 .env.*

@@ -18,6 +18,26 @@
 
     `GET /api/demo` 获取完整示例输入；`POST /api/run` 接受相同 JSON 结构并返回处理结果。浏览器中的高级输入可以粘贴或载入该结构。所有处理状态在请求或页面中，重启服务无需迁移数据。
 
+    ## 近网争球 · 毫秒时机推荐与球记录
+
+    针对“近网球到达球网正上方”的争球练习，工作台新增独立面板与一组 `/api/contest/*` 接口（页面底部“近网争球”）。时间一律按整数毫秒枚举：只有双方在同一毫秒都接触当时的球才算同触；对固定的主队队员与起跳时刻，先在原球路上求双方可触毫秒集合，若最早的可触机会只属于一侧，则该侧已单独先碰，之后即使同一拍双方都够得着也不计入成功的首次同触。推荐在所有“主队队员 × 主队起跳毫秒”中取能与客队时段内形成首次同触的起跳时刻数最多者，同数量取最早主队起跳时刻，再并列取名单顺序靠前；全部为零返回“暂无推荐”。试算只读输入，不改动原球路与比赛状态。
+
+    可触范围支持两种模型：`mode:"parabola"`（默认，起跳后触球点按抛物线升高，球与触球点三维距离不超过 `reachRadius`）与 `mode:"box"`（起跳偏移窗口内的水平圆柱 + 高度区间）。来球用 `ball.points` 的整数毫秒关键帧分段线性插值；`home.window` / `away.window` 为闭区间起跳时段，客队多名队员时用 `away.contestantId` 指定争球者。
+
+    接口：
+
+    ```text
+    GET  /api/contest/demo[?case=zero]   争球样例（case=zero 为全部为零样例）
+    POST /api/contest/recommend          试算推荐，返回推荐、全员排名与配对客队时刻
+    POST /api/contest/play               按选定双方起跳做实战核算（改道球路、触数、得分、轮转）
+    POST /api/contest/saves              保存一条球记录（服务端 JSON 文件，原子写入）
+    GET  /api/contest/saves              已存记录列表
+    GET  /api/contest/saves/{id}         重开后取回完整记录核对
+    DELETE /api/contest/saves/{id}
+    ```
+
+    实战核算遵循题目规则：单独触球计入本队连续触数，换对方单独触球算对方第一下；同一争球同触后球回到某侧场内，该侧连续触数清零（重新三次）；同触后直接弹到某侧场外，按“另一边丢分”由出界归属侧得分；单方连触到第四下判犯规。得分与换发/轮转复用 `score.go`、`rotation.go` 的原规则（含目标分领先两分、上限目标分加五）。记录保存实际触球时刻、同触/单触与球员、各队触数、得分与轮转前后快照。记录文件默认 `data/contest-records.json`（可用 `-contest-store` 参数或 `ROTATION_SIX_CONTEST_STORE` 环境变量改路径，置空则用内存存储）；保存后重启服务，列表与 `GET /api/contest/saves/{id}` 仍可核对。
+
 ## 平台
 
 Linux、macOS 与 Windows 上均可直接运行 `go build .`。如果从其他系统为 Linux x86-64 创建可执行文件，可在 POSIX Shell 中执行 `CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build .`。同一源码支持 ARM64，把 `GOARCH` 改为 `arm64` 即可。

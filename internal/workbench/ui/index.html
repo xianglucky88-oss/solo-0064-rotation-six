@@ -42,7 +42,42 @@
           <p>等待处理结果</p>
         </section>
       </div>
+      <section id="contest" class="contest-panel" aria-label="近网争球计时推荐与核对">
+      <h2>近网争球 · 毫秒时机推荐与球记录核对</h2>
+      <p class="hint">
+        来球到达球网正上方时，选择主队队员与起跳毫秒：试算在原球路上枚举整数毫秒，
+        只有双方同一毫秒都接触当时的球才算首次同触；一方先碰后按改道球路判定。
+        推荐配对客队起跳时刻最多的主队起跳时刻，同数量取最早；全部为零则提示没有推荐。
+        实战核算后可保存这一球的实际触球时刻、各队触数、得分与轮转，重启服务仍可重开核对。
+      </p>
+      <div class="toolbar">
+        <button id="contest-demo" type="button">载入争球样例</button>
+        <button id="contest-zero" type="button">载入无推荐样例</button>
+        <button id="contest-run" type="button" class="primary">计算推荐</button>
+        <span id="contest-status" role="status"></span>
+      </div>
+      <details>
+        <summary>争球情景 JSON（来球关键帧 / 双方可触范围 / 可选起跳时段 / 比赛状态）</summary>
+        <label>
+          情景输入
+          <textarea id="contest-input" rows="14" spellcheck="false"></textarea>
+        </label>
+      </details>
+      <div id="contest-recommend" class="contest-result" aria-live="polite">
+        <p>正在载入争球样例…</p>
+      </div>
+      <div id="contest-play" class="contest-result" aria-live="polite" hidden></div>
+      <div class="contest-saves">
+        <div class="toolbar">
+          <h3>已保存的球记录</h3>
+          <button id="contest-saves-refresh" type="button">刷新记录</button>
+          <span class="hint">记录写入服务端 JSON 文件，重启后可按“核对”回看</span>
+        </div>
+        <div id="contest-saves-list"><p class="hint">尚未加载记录。</p></div>
+      </div>
+      </section>
     </main>
     <script type="module" src="/app.js"></script>
+    <script type="module" src="/contest.js"></script>
   </body>
 </html>
